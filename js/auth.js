@@ -1,6 +1,6 @@
 $('loginForm').onsubmit = async e => {
     e.preventDefault();
-    const btn = e.currentTarget.querySelector('button');
+    const btn = e.currentTarget.querySelector('button:not([type=button])');
     btn.disabled = true;
     btn.textContent = 'Conectando...';
     try {
@@ -11,6 +11,7 @@ $('loginForm').onsubmit = async e => {
             try{await cacheOperator(login,password);}catch(err){toast('Acesso offline não preparado: '+err.message);}
         }
         $('pass').value='';
+        setPasswordVisible(false);
         if(session.role==='operador')syncPending(true);
     } catch(e) {
         session = null;

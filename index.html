@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/password-toggle.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="css/workplaces.css">
 <link rel="stylesheet" href="css/menu-icons.css">
@@ -30,7 +31,10 @@
 <label>Usuário</label>
 <input id="user" autocomplete="username" placeholder="E-mail ou usuário" required>
 <label>Senha</label>
+<div class="password-field">
 <input id="pass" type="password" autocomplete="current-password" required>
+<button type="button" id="togglePassword" aria-label="Mostrar senha" aria-controls="pass" aria-pressed="false" title="Mostrar senha"></button>
+</div>
 <p>
 <button style="width:100%">Entrar</button>
 </p>
@@ -97,6 +101,7 @@
 </script>
 <script src="js/save-guard.js"></script>
 <script src="js/menu-icons.js"></script>
+<script src="js/password-toggle.js"></script>
 <script src="js/auth.js">
 </script>
 <script src="js/calendar.js">
