@@ -1,0 +1,20 @@
+const weekOrder = [1, 2, 3, 4, 5, 6, 0], weekNames = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+function jobPage() { let j = data.jobs.find(x => x.id === editing) || { dias: '1,2,3,4,5', entrada: '07:00', saida: '17:00', sexta: '16:00', intervalo: 60 }; return `<div class="card"><h2>${editing ? 'Editar' : 'Nova'} jornada personalizada</h2><p class="muted">Configure entrada, saída, intervalo e dias de descanso individualmente.</p><form onsubmit="guardSubmit(event, saveJob)" id="jobForm">${field('nome', 'Nome da jornada', 'text', j.nome || '')}<div class="scroll"><table class="schedule"><thead><tr><th>Dia da semana</th><th>Trabalha?</th><th>Entrada</th><th>Saída</th><th>Intervalo (min)</th><th>Carga</th></tr></thead><tbody>${weekOrder.map(k => { let d = daySchedule(j, k); return `<tr data-day="${k}"><td><b>${weekNames[k]}</b></td><td><input aria-label="Trabalha ${weekNames[k]}" type="checkbox" name="ativo${k}" ${d.ativo ? 'checked' : ''} onchange="updateJobTotal()"></td><td><input aria-label="Entrada ${weekNames[k]}" type="time" name="entrada${k}" value="${esc(d.entrada)}" oninput="updateJobTotal()"></td><td><input aria-label="Saída ${weekNames[k]}" type="time" name="saida${k}" value="${esc(d.saida)}" oninput="updateJobTotal()"></td><td><input aria-label="Intervalo ${weekNames[k]}" type="number" min="0" max="1439" name="intervalo${k}" value="${esc(d.intervalo)}" oninput="updateJobTotal()"></td><td id="load${k}"> ${d.ativo ? hm(Math.max(0, min(d.saida) - min(d.entrada) - d.intervalo)) : 'Folga'}</td></tr>`; }).join('')}</tbody></table></div><div class="schedule-total">Carga semanal <strong id="weeklyTotal">${hm(weekOrder.reduce((sum, k) => { let d = daySchedule(j, k); return sum + (d.ativo ? Math.max(0, min(d.saida) - min(d.entrada) - d.intervalo) : 0); }, 0))}</strong></div><div class="toolbar"><button>Salvar jornada</button><button type="button" class="secondary" onclick="copyWeek()">Copiar segunda para terça a quinta</button>${editing ? '<button type="button" class="secondary" onclick="go(\'jobs\')">Cancelar</button>' : ''}</div></form></div><div class="card"><h2>Jornadas cadastradas</h2>${table(['Nome', 'Dias de trabalho', 'Carga semanal', 'Ações'], data.jobs.map(j => tr([esc(j.nome), weekOrder.filter(k => daySchedule(j, k).ativo).map(k => weekNames[k].slice(0, 3)).join(', '), hm(weekOrder.reduce((sum, k) => { let d = daySchedule(j, k); return sum + (d.ativo ? Math.max(0, min(d.saida) - min(d.entrada) - d.intervalo) : 0); }, 0)), cadastroActions("jobs",j)])))}</div>`; }
+function jobValues() { let f = $('jobForm').elements; return Object.fromEntries(weekOrder.map(k => [k, { ativo: f['ativo' + k].checked, entrada: f['entrada' + k].value, saida: f['saida' + k].value, intervalo: Number(f['intervalo' + k].value) }])); }
+function updateJobTotal() { let w = jobValues(), sum = 0; weekOrder.forEach(k => { let d = w[k], v = min(d.saida) - min(d.entrada) - d.intervalo; let valid = d.entrada && d.saida && Number.isFinite(v) && v > 0; if (d.ativo && valid)
+    sum += v; $('load' + k).textContent = !d.ativo ? 'Folga' : valid ? hm(v) : 'Inválido'; }); $('weeklyTotal').textContent = hm(sum); }
+function copyWeek() { let f = $('jobForm').elements; [2, 3, 4].forEach(k => { f['ativo' + k].checked = f.ativo1.checked; ['entrada', 'saida', 'intervalo'].forEach(n => f[n + k].value = f[n + 1].value); }); updateJobTotal(); }
+async function saveJob(e) { e.preventDefault(); let semana = jobValues(); if (!weekOrder.some(k => semana[k].ativo))
+    return toast('Selecione ao menos um dia de trabalho.'); for (let k of weekOrder) {
+    let d = semana[k];
+    if (d.ativo && (!d.entrada || !d.saida || !Number.isFinite(d.intervalo) || d.intervalo < 0 || min(d.saida) - min(d.entrada) - d.intervalo <= 0))
+        return toast('Confira os horários de ' + weekNames[k] + '. Jornada noturna ainda não suportada.');
+} try {
+    await mutate('jobs', { id: editing || formRecordId(e), nome: e.target.elements.nome.value.trim(), semana });
+    editing = '';
+    render();
+    toast('Jornada salva');
+}
+catch (e) {
+    toast(e.message);
+} }

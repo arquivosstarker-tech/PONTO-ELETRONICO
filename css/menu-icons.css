@@ -1,0 +1,11 @@
+#nav button,#logoutBtn{display:flex;align-items:center;gap:11px;min-height:44px}
+.menu-icon{color:#f5c400;width:21px;height:21px;flex:0 0 21px}
+#nav button.active .menu-icon{color:#ffdc39}
+#nav button span,#logoutBtn span{line-height:1.3}
+#nav button:hover .menu-icon{filter:drop-shadow(0 0 4px #f5c45566)}
+#logoutBtn{border-top:1px solid #ffffff15;margin-top:14px;padding-top:15px}
+
+/* Identidade oficial, compartilhada pelos dois perfis. */
+#side .sidebar-brand{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:4px 4px 18px}
+#side .sidebar-brand img{display:block;width:min(100%,230px);height:auto;object-fit:contain}
+#side .sidebar-product{color:#efc779;font-size:15px;font-weight:800;letter-spacing:1.5px;line-height:1.4}

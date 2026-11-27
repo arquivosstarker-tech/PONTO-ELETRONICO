@@ -1,0 +1,77 @@
+
+*{box-sizing:border-box}
+body{margin:0;font:15px system-ui,Arial;color:#202020;background:#f4f5f7}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:#ffcd00;color:#171717;font-weight:700}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#e8e9ec}
+button.dark{background:#242424;color:white}
+button.danger{background:#fae4e4;color:#a31f1f}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8d9dd;border-radius:7px;background:white}
+label{display:block;font-size:13px;font-weight:650;margin:7px 0}
+aside{width:240px;background:#171717;color:white;position:fixed;inset:0 auto 0 0;padding:20px 14px;overflow:auto}
+aside button{width:100%;text-align:left;background:transparent;color:#ddd;margin:3px 0}
+aside button.active{background:#ffcd00;color:#111}
+aside button:hover{background:#363636;color:white}
+.brand{font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.5px}
+.brand b{color:#ffcd00}
+.brand small{font-size:11px;letter-spacing:2px;display:block;margin-top:8px;color:#ccc}
+.logo{display:inline-grid;place-items:center;background:#ffcd00;color:#111;border-radius:9px;width:41px;height:41px;margin-right:8px;font-size:25px}
+main{margin-left:240px;padding:24px;max-width:1600px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-size:26px;margin:0}
+h2{font-size:19px;margin:0 0 15px}
+p{line-height:1.5}
+.muted{color:#666;font-size:13px}
+.card{background:white;border:1px solid #e4e5e8;border-radius:13px;padding:19px;margin-bottom:15px;box-shadow:0 3px 12px #00000006}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{border-top:4px solid #ffcd00}
+.metric strong{display:block;font-size:32px;margin-top:8px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:11px;border-bottom:1px solid #e7e7e7;text-align:left}
+th{background:#f3f3f3;color:#444}
+td button{padding:7px 10px;font-size:12px}
+.tag{display:inline-block;padding:5px 8px;border-radius:6px;background:#eee;font-size:12px}
+.ok{background:#e1f4e5;color:#176c35}
+.warn{background:#fff1b8;color:#765600}
+.bad{background:#fbe3e3;color:#a32222}
+.notice{background:#fff5c7;padding:12px;border-radius:8px;margin-bottom:15px;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.login{max-width:440px;margin:8vh auto;padding:22px}
+.login .brand{background:#171717;color:white;padding:23px;border-radius:12px;margin-bottom:16px}
+.hidden{display:none!important}
+.person{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#fff0a6;font-weight:800}
+.person .info{flex:1}
+.person button{flex:none}
+.clock{font-size:44px;font-weight:850;letter-spacing:-2px}
+.center{text-align:center}
+dialog{border:0;border-radius:14px;padding:20px;width:min(92vw,480px);max-height:90vh;overflow:auto}
+dialog::backdrop{background:#0009}
+video,canvas{width:100%;border-radius:9px;background:#222}
+#toast{position:fixed;bottom:18px;right:18px;background:#222;color:white;padding:15px;border-radius:8px;z-index:100;max-width:90vw}
+#mobileMenu{display:none}
+@media(max-width:720px){aside{position:static;width:100%;padding:12px;display:none}
+aside.open{display:block}
+main{margin:0;padding:14px}
+#mobileMenu{display:inline-block}
+header{align-items:flex-start}
+h1{font-size:21px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric strong{font-size:26px}
+.person button{font-size:12px;padding:10px}
+.login{margin:3vh auto}
+}
+@media print{aside,header,.no-print,#toast,.notice{display:none!important}
+main{margin:0;padding:0}
+.card{box-shadow:none;border:0;padding:0}
+body{background:white}
+table{font-size:10px;white-space:normal}
+th,td{padding:5px}
+.print-sign{display:block!important}
+}
+.print-sign{display:none}
+
+

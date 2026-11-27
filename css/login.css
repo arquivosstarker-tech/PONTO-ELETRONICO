@@ -1,0 +1,48 @@
+/* Tela inicial: grafite, preto e dourado discreto. */
+body:has(#login:not(.hidden)) {
+    min-height:100vh;
+    background-color:#111216;
+    background-image:linear-gradient(115deg,rgba(8,10,13,.44),rgba(8,10,13,.36) 52%,rgba(8,10,13,.52)),url("../assets/login-background.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:#f7f7f8;
+}
+.login{max-width:490px;margin:0 auto;padding:clamp(28px,8vh,90px) 22px 30px}
+.login .brand{background:transparent;border:0;box-shadow:none;padding:18px 0 28px;letter-spacing:1px;color:#f7f7f8}
+.login .brand b{color:#efc779}
+.login .logo{background:#efc779;box-shadow:none;color:#171717}
+.login .brand small{color:#aeb1b8;letter-spacing:2px;margin-top:13px}
+.login .card{background:#1e2025;border:1px solid #41434a;color:#f7f7f8;box-shadow:0 18px 48px #0005;padding:28px}
+.login .muted{color:#b6bac3}
+.login input{background:#121419;border:1px solid #454850;color:#fff;margin-bottom:10px}
+.login input::placeholder{color:#9297a2}
+.login button{background:#efc779;color:#181818}
+.login button.secondary{background:#353840;color:#f7f7f8}
+.login summary{cursor:pointer;color:#e1e3e8;font-size:14px}
+.employee-filter{margin:0 0 18px}
+button.reactivate{background:#e0f3e7;color:#176c35}
+@media(max-width:720px){.login .card{padding:21px}.login{padding-top:24px}}
+
+.login{max-width:490px;margin:0 auto;padding:clamp(24px,6vh,64px) 22px 30px}
+#login .login-brand-official{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:100%;margin:0 auto 28px}
+#login .login-brand-official img{display:block;width:min(100%,390px);height:auto;margin:0 auto}
+#login .login-product-name{width:100%;text-align:center;color:#efc779;font-size:clamp(18px,4.5vw,26px);font-weight:800;letter-spacing:3px}
+#login .card{margin:0 auto;width:100%}
+#login .card h2,#login .card > p{text-align:center}
+
+/* Camada de vidro escuro, exclusiva da tela de entrada. */
+#login .card{background:rgba(20,22,27,.79);border:1px solid rgba(255,255,255,.23);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 60px #0007}
+#login .login-product-name{text-shadow:0 2px 8px #000}
+#login .login-brand-official img{filter:drop-shadow(0 3px 9px #0009)}
+@media(max-width:720px){body:has(#login:not(.hidden)){background-position:55% center;background-attachment:scroll}}
+
+/* Marca e formulário no mesmo painel de vidro. */
+#login.login{max-width:490px;padding:clamp(16px,4vh,44px) 22px 24px}
+#login .card{padding:26px 28px 24px}
+#login .login-brand-official{margin:0 auto 22px;gap:6px;padding-bottom:20px;border-bottom:1px solid #ffffff20}
+#login .login-brand-official img{width:min(100%,340px)}
+#login .login-product-name{font-size:clamp(17px,4.5vw,24px);letter-spacing:2px}
+#login .card h2{margin-top:0}
+@media(max-width:720px){#login.login{padding:18px 15px}#login .card{padding:22px 20px}#login .login-brand-official img{width:min(100%,290px)}}

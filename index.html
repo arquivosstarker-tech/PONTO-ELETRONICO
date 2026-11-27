@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffcd00">
+<title>Starker Ponto Digital</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/workplaces.css">
+<link rel="stylesheet" href="css/menu-icons.css">
+</head>
+<body>
+<div id="login" class="login">
+<div class="card">
+<div class="login-brand-official">
+<img src="assets/starker-logo.png" alt="Starker" width="1200" height="400">
+<div class="login-product-name">PONTO ELETRÔNICO</div>
+</div>
+<h2>Bem-vindo ao Ponto Digital</h2>
+<p class="muted">Gestão inteligente de frequência da sua equipe.</p>
+<form id="loginForm">
+<label>Usuário</label>
+<input id="user" autocomplete="username" placeholder="E-mail ou usuário" required>
+<label>Senha</label>
+<input id="pass" type="password" autocomplete="current-password" required>
+<p>
+<button style="width:100%">Entrar</button>
+</p>
+</form>
+<p class="muted" id="loginHint">
+</p>
+</div>
+
+</div>
+<div id="app" class="hidden">
+<aside id="side">
+<div class="brand sidebar-brand">
+<img src="assets/starker-logo.png" alt="Starker" width="1200" height="400">
+<div class="sidebar-product">PONTO ELETRÔNICO</div>
+</div>
+<p class="muted" style="color:#aaa" id="who">
+</p>
+<nav id="nav">
+</nav>
+<button id="logoutBtn" onclick="logout()">Sair</button>
+</aside>
+<main>
+<header>
+<div class="toolbar">
+<button id="mobileMenu" class="dark" onclick="side.classList.toggle('open')">☰</button>
+<h1 id="heading">
+</h1>
+</div>
+<div class="toolbar"><span class="tag" id="mode"></span><span class="tag warn" id="pendingCount" hidden></span><button class="secondary" type="button" onclick="refreshData(this)">Atualizar dados</button></div>
+</header>
+<div id="content">
+</div>
+</main>
+</div>
+<dialog id="capture">
+<h2>Captura de ponto</h2>
+<p id="captureInfo">
+</p>
+<video id="video" autoplay playsinline muted>
+</video>
+<canvas id="canvas" class="hidden">
+</canvas>
+<p class="muted" id="cameraStatus">
+</p>
+<div class="toolbar">
+<button id="snap" onclick="takePhoto()">Capturar e registrar</button>
+<button class="secondary" onclick="closeCamera()">Cancelar</button>
+</div>
+</dialog>
+<div id="toast" class="hidden">
+</div>
+<script src="js/config.js"></script>
+<script src="js/core.js">
+</script>
+<script src="js/save-guard.js"></script>
+<script src="js/menu-icons.js"></script>
+<script src="js/auth.js">
+</script>
+<script src="js/calendar.js">
+</script>
+<script src="js/daily.js">
+</script>
+<script src="js/navigation.js">
+</script>
+<script src="js/cadastros.js">
+</script>
+<script src="js/employee-status.js"></script>
+<script src="js/camera.js">
+</script>
+<script src="js/storage.js">
+</script>
+<script src="js/frequency.js">
+</script>
+<script src="js/reports.js">
+</script>
+<script src="js/jornadas.js">
+</script>
+<dialog id="workDialog" oncancel="locationModal=false;modalLocationId='';teamDraft=null"></dialog>
+<script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/workplaces.js"></script>
+<script src="js/crud-actions.js"></script>
+<script src="js/team-locations.js"></script>
+<script src="js/bank-hours.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/pending-store.js"></script>
+<script src="js/startup.js">
+</script>
+</body>
+</html>
