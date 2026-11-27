@@ -1,0 +1,37 @@
+#mobileTabs,#closeMobileMenu,#menuShade[hidden]{display:none}
+@media screen and (max-width:900px){
+  #app main{margin:0;width:100%;min-width:0;padding:12px 12px 24px}
+  #app.operator-app main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  #side{display:none;position:fixed;inset:0 auto 0 0;width:min(82vw,310px);height:100dvh;z-index:51;padding:14px 14px 24px;overflow-y:auto;overscroll-behavior:contain}
+  #side.open{display:block}
+  #menuShade:not([hidden]){display:block;position:fixed;inset:0;background:#0009;z-index:50}
+  body.drawer-open{overflow:hidden}
+  #side #closeMobileMenu{display:block;width:40px;height:40px;margin:0 0 2px auto;text-align:center;padding:0;font-size:25px;background:#ffffff12}
+  #side .sidebar-brand img{width:min(100%,200px)}
+  #mobileMenu{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;flex:none;font-size:21px}
+  #app header{display:grid;grid-template-columns:1fr;gap:10px;padding:12px;margin-bottom:12px;border-radius:15px;align-items:center}
+  #app header>.toolbar:first-child{flex-wrap:nowrap;gap:10px}
+  #app header h1{font-size:20px;line-height:1.2;letter-spacing:-.4px;min-width:0}
+  #app .header-status{gap:6px;align-items:center;flex-wrap:wrap}
+  #app .header-status .tag{font-size:11px;padding:5px 8px;white-space:normal}
+  #app .header-status button{font-size:12px;padding:8px 10px;margin-left:auto;min-height:36px}
+  #app .card{padding:14px;margin-bottom:12px;border-radius:15px;min-width:0}
+  #app .card h2{font-size:17px;margin-bottom:10px}
+  #app .clock{font-size:42px;line-height:1.15;margin:4px 0}
+  #app .formgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+  #app .person-punch{grid-template-columns:42px minmax(0,1fr);gap:9px;padding:12px 0}
+  #app .person-punch .info{min-width:0;overflow-wrap:anywhere}
+  #app .person-punch .avatar{width:42px;height:42px}
+  #app .punch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-column:1/-1;width:100%}
+  #app .punch-btn{min-width:0;width:100%;padding:12px 6px;min-height:48px;font-size:12px;border-radius:12px;gap:4px}
+  #app .punch-status.done{grid-column:1/-1;width:100%;min-width:0;padding:9px 12px;font-size:13px}
+  #app .person-punch>.tag{grid-column:1/-1;justify-self:start}
+  #app.operator-app #mobileTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:40;background:#17191d;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid #333;box-shadow:0 -4px 20px #0002}
+  #mobileTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#e7e7e7;background:transparent;padding:6px 2px;font-size:11px;min-height:52px;border-radius:10px}
+  #mobileTabs button.active{background:#393629;color:#ffdb57}
+  #mobileTabs .menu-icon{width:22px;height:22px;flex:none}
+  .operator-app~#toast{bottom:88px}
+  #app input,#app select,#app textarea{font-size:16px;min-width:0}
+  #app .scroll{max-width:100%}
+}
+@media print{#mobileTabs,#menuShade,#closeMobileMenu{display:none!important}}

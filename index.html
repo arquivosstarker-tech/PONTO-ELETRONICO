@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="css/workplaces.css">
 <link rel="stylesheet" href="css/menu-icons.css">
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 <div id="login" class="login">
@@ -38,7 +39,9 @@
 
 </div>
 <div id="app" class="hidden">
-<aside id="side">
+<div id="menuShade" hidden onclick="closeMobileMenu()"></div>
+<aside id="side" aria-label="Menu principal">
+<button id="closeMobileMenu" type="button" onclick="closeMobileMenu()" aria-label="Fechar menu">×</button>
 <div class="brand sidebar-brand">
 <img src="assets/starker-logo.png" alt="Starker" width="1200" height="400">
 <div class="sidebar-product">PONTO ELETRÔNICO</div>
@@ -52,15 +55,16 @@
 <main>
 <header>
 <div class="toolbar">
-<button id="mobileMenu" class="dark" onclick="side.classList.toggle('open')">☰</button>
+<button id="mobileMenu" class="dark" type="button" onclick="toggleMobileMenu()" aria-controls="side" aria-expanded="false" aria-label="Abrir menu">☰</button>
 <h1 id="heading">
 </h1>
 </div>
-<div class="toolbar"><span class="tag" id="mode"></span><span class="tag warn" id="pendingCount" hidden></span><button class="secondary" type="button" onclick="refreshData(this)">Atualizar dados</button></div>
+<div class="toolbar header-status"><span class="tag" id="mode"></span><span class="tag warn" id="pendingCount" hidden></span><button class="secondary" type="button" onclick="refreshData(this)">Atualizar dados</button></div>
 </header>
 <div id="content">
 </div>
 </main>
+<nav id="mobileTabs" aria-label="Navegação rápida"></nav>
 </div>
 <dialog id="capture">
 <h2>Captura de ponto</h2>
@@ -113,6 +117,7 @@
 <script src="js/bank-hours.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/pending-store.js"></script>
+<script src="js/mobile.js"></script>
 <script src="js/startup.js">
 </script>
 </body>
