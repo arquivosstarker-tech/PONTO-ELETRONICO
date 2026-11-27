@@ -6,6 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffcd00">
 <title>Starker Ponto Digital</title>
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/install-app.css">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/theme.css">
@@ -33,6 +35,7 @@
 <button style="width:100%">Entrar</button>
 </p>
 </form>
+<button type="button" class="install-app-btn" onclick="installStarker()">↓ Instalar aplicativo</button>
 <p class="muted" id="loginHint">
 </p>
 </div>
@@ -50,6 +53,7 @@
 </p>
 <nav id="nav">
 </nav>
+<button type="button" class="install-app-btn" onclick="installStarker()">↓ Instalar aplicativo</button>
 <button id="logoutBtn" onclick="logout()">Sair</button>
 </aside>
 <main>
@@ -66,6 +70,11 @@
 </main>
 <nav id="mobileTabs" aria-label="Navegação rápida"></nav>
 </div>
+<dialog id="installHelp"><h2>Instalar Starker Ponto</h2>
+<p><b>Android:</b> abra o endereço no Chrome, toque nos três pontos e escolha Instalar aplicativo ou Adicionar à tela inicial. No Brave, procure Adicionar à tela inicial.</p>
+<p><b>iPhone:</b> abra no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.</p>
+<p>Se não aparecer, confira se o navegador está em modo normal e se a página está em HTTPS. Se já instalou, procure o ícone na tela inicial.</p>
+<button type="button" onclick="this.closest('dialog').close()">Entendi</button></dialog>
 <dialog id="capture">
 <h2>Captura de ponto</h2>
 <p id="captureInfo">
@@ -99,6 +108,7 @@
 <script src="js/cadastros.js">
 </script>
 <script src="js/employee-status.js"></script>
+<script src="js/photo-label.js"></script>
 <script src="js/camera.js">
 </script>
 <script src="js/storage.js">
@@ -118,6 +128,7 @@
 <script src="js/offline.js"></script>
 <script src="js/pending-store.js"></script>
 <script src="js/mobile.js"></script>
+<script src="js/install-app.js"></script>
 <script src="js/startup.js">
 </script>
 </body>

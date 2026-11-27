@@ -1,0 +1,4 @@
+.install-app-btn[hidden]{display:none!important}
+#login .install-app-btn{width:100%;background:transparent;color:#efc779;border:1px solid #efc77977;margin-top:4px}
+#side .install-app-btn{color:#f5c400}
+#installHelp{max-width:min(480px,92vw)}

@@ -52,14 +52,12 @@ async function remove(s, k) { let d = await db(); return new Promise((res, rej) 
 function gps() { return new Promise(resolve => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy }), () => resolve({}), { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }) : resolve({})); }
 function distance(a, b, c, d) { let r = Math.PI / 180, v = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 6371000 * 2 * Math.asin(Math.sqrt(v)); }
 async function takePhoto() { if (!stream || !$('video').videoWidth || $('snap').disabled) return; if(!offlineAllowed())return toast('Acesso offline vencido.'); $('snap').disabled = true; $('cameraStatus').textContent = 'Obtendo GPS e salvando…'; try {
-    let cv = $('canvas');
-    cv.width = 480;
-    cv.height = Math.round(480 * $('video').videoHeight / $('video').videoWidth);
-    cv.getContext('2d').drawImage($('video'), 0, 0, cv.width, cv.height);
-    let blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .7));
-    if (!blob) throw Error('Falha na foto');
-    const markedDate=today(), markedTime=now();
-    let g = await gps(), loc = data.locations.find(l => l.id === current.local), dist = g.lat != null && loc?.lat !== '' && loc?.lat != null ? distance(g.lat, g.lng, +loc.lat, +loc.lng) : null, rid = id(), rec = { id: rid, ...current, data: markedDate, hora: markedTime, ...g, dist: dist == null ? '' : Math.round(dist), geo: dist == null ? 'GPS/local indisponível' : (g.accuracy > +loc.raio || Math.abs(dist - +loc.raio) <= g.accuracy) ? 'Baixa precisão'  : dist > +loc.raio ? 'Fora da área' : 'Dentro da área', foto: rid + '.jpg', encarregado: session.nome, device: localStorage.getItem('starker-device') || id() };
+    const stamp=new Date(), markedDate=stamp.toLocaleDateString('sv-SE'), markedTime=stamp.toLocaleTimeString('pt-BR',{hour12:false});
+    const person=name('employees',current.employee), cv=$('canvas');
+    drawLabeledPhoto($('video'),cv,person,markedDate,markedTime,current.tipo);
+    let blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.82));
+    if(!blob)throw Error('Falha na foto');
+    let g = await gps(), loc = data.locations.find(l => l.id === current.local), dist = g.lat != null && loc?.lat !== '' && loc?.lat != null ? distance(g.lat, g.lng, +loc.lat, +loc.lng) : null, rid = id(), rec = { id: rid, ...current, data: markedDate, hora: markedTime, ...g, dist: dist == null ? '' : Math.round(dist), geo: dist == null ? 'GPS/local indisponível' : (g.accuracy > +loc.raio || Math.abs(dist - +loc.raio) <= g.accuracy) ? 'Baixa precisão'  : dist > +loc.raio ? 'Fora da área' : 'Dentro da área', foto: photoFilename(person,markedDate,markedTime,current.tipo,rid), encarregado: session.nome, device: localStorage.getItem('starker-device') || id() };
     localStorage.setItem('starker-device', rec.device);
     if (crypto.subtle) rec.hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()))).map(b => b.toString(16).padStart(2, '0')).join('');
     rec.ownerId=session.id; rec.offlineCapture=offlineMode||!navigator.onLine;
